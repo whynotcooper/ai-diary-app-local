@@ -1,4 +1,9 @@
 import { defineConfig } from "drizzle-kit";
+import * as dotenv from "dotenv";
+import path from "path";
+
+// 加载 .env.local 文件
+dotenv.config({ path: path.resolve(process.cwd(), ".env.local") });
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
